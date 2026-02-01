@@ -9,9 +9,9 @@ Minimal Getting Things Done system.
 | List | Icon | Color |
 |------|------|-------|
 | Inbox | tray | gray |
-| Next | bolt | blue |
+| Next Actions | bolt | blue |
 | Projects | folder | purple |
-| Waiting | clock | orange |
+| Waiting For | clock | orange |
 | Someday | cloud | green |
 | Routines | repeat | yellow |
 
@@ -20,6 +20,24 @@ Minimal Getting Things Done system.
 **Or run:**
 ```bash
 osascript scripts/setup.applescript
+```
+
+---
+
+## Projects
+
+Projects live in Reminders with subtasks as steps.
+
+**Create project:**
+1. Add reminder to Projects list
+2. Add steps as subtasks (indent with ⌘])
+
+**Example:**
+```
+PPL
+  ├── English test
+  ├── Medical certificate
+  └── Theoretical course
 ```
 
 ---
@@ -33,51 +51,23 @@ osascript scripts/setup.applescript
 
 **Context:**
 ```
-#online  #somewhere 
+#online  #somewhere
 ```
 
----
-
-## Projects
-
-Stored in `projects.txt` (gitignored). Format:
-
-```
-Project Name
-  - Step 1
-  - Step 2
-
-Another Project
-  - Step A
-```
-
-**Example:**
-```
-PPL
-  - English test
-  - Medical certificate
-  - Theoretical course
-```
-
-**Sync to Reminders:**
-```bash
-osascript scripts/setup.applescript
-```
-
-Steps are added as notes in the reminder body.
+**Pro tip:** Use project name as tag (#ppl) to filter all related tasks.
 
 ---
 
 ## Capture
 
-**Terminal (with alias):**
+**Terminal:**
 ```bash
 gtd "Buy milk"
 ```
 
-Add to `~/.config/fish/config.fish`:
+**Setup alias** in `~/.config/fish/config.fish`:
 ```bash
-alias gtd="osascript ~/scripts/inbox.applescript"
+alias gtd="osascript ~/Documents/it/git/my/gtd/scripts/inbox.applescript"
 ```
 
 **Siri:**
@@ -115,10 +105,19 @@ Is it actionable?
 ├── No  → Someday or delete
 └── Yes
     ├── < 2 min  → Do now
-    ├── Multi-step  → Projects
+    ├── Multi-step  → Projects (add subtasks)
     ├── Waiting on someone  → Waiting
     └── Single action  → Next
 ```
+
+---
+
+## Scripts
+
+| Script | Purpose |
+|--------|---------|
+| `setup.applescript` | Create GTD lists |
+| `inbox.applescript` | Quick capture to Inbox |
 
 ---
 
@@ -128,3 +127,4 @@ Is it actionable?
 - Every Project has a Next Action
 - Tasks start with a verb
 - Flag = urgent today (use sparingly)
+- All actions in Next Actions, filter by tags

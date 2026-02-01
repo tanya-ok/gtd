@@ -2,7 +2,7 @@
 -- Run: osascript scripts/setup.applescript
 
 tell application "Reminders"
-	set gtdLists to {"Inbox", "Next", "Projects", "Waiting", "Someday", "Routines", "Tags"}
+	set gtdLists to {"Inbox", "Next Actions", "Projects", "Waiting For", "Someday", "Routines"}
 
 	repeat with listName in gtdLists
 		if not (exists list listName) then
